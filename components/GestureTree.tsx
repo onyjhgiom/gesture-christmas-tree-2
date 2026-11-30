@@ -632,7 +632,7 @@ const GestureTree: React.FC = () => {
           );
         };
 
-        while ((!window.Hands || !getCamera()) && attempts < 100) {
+        while ((!window.Hands || !getCamera()) && attempts < 300) {
           await new Promise((r) => setTimeout(r, 50));
                 attempts++;
             }
@@ -648,7 +648,7 @@ const GestureTree: React.FC = () => {
 
             handsInstance = new window.Hands({
           locateFile: (file: string) =>
-            `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}`,
+            `${import.meta.env.BASE_URL}mediapipe/${file}`,
             });
 
             handsInstance.setOptions({
@@ -793,7 +793,7 @@ const GestureTree: React.FC = () => {
                   const fwGeometry = new THREE.BufferGeometry();
                   const fwPositions = new Float32Array(FW_PARTICLES * 3);
                   const fwVelocities = new Float32Array(FW_PARTICLES * 3);
-                  const fwColors = new THREE.Float32Array(FW_PARTICLES * 3);
+                  const fwColors = new Float32Array(FW_PARTICLES * 3);
                   const fwSizes = new Float32Array(FW_PARTICLES);
 
                   // 每层不同颜色，更丰富

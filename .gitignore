@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# MediaPipe 运行资源(由 scripts/copy-mediapipe.mjs 从 node_modules 生成)
+public/mediapipe
